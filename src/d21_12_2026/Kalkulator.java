@@ -67,7 +67,7 @@ public class Kalkulator extends JFrame {
 			}
 		}
 	}
-	
+
 	private double izracunaj(double a, double b, String operacija) {
 		switch (operacija) {
 		case "+":

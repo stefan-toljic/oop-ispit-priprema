@@ -1,0 +1,5 @@
+Zapamti tri provjere:
+- Da li se nazivi dugmadi podudaraju?
+- Da li su granične vrijednosti uključene?
+- Da li formula odgovara jedinicama unosa?
+

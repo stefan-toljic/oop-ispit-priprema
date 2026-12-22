@@ -3,3 +3,20 @@ Zapamti tri provjere:
 - Da li su granične vrijednosti uključene?
 - Da li formula odgovara jedinicama unosa?
 
+---
+
+| Unapređenje | Prednost |
+|---|---|
+| `e.getSource() == dugme` | Manje grešaka |
+| Zasebne metode za računanje | Lakše testiranje |
+| Zasebna metoda za validaciju | Pregledniji kod |
+| Precizne poruke izuzetaka | Brže pronalaženje grešaka |
+
+Treba da ispravim sledece 4 stvari:
+	1. [e.getSource() == dugme]		: Manje gresaka
+	2. Zasebne metode za racunanje	: Lakse testiranje
+	3. Zasebna metoda za validaciju	: Pregledniji kod
+	4. Precizne poruke izuzetaka	: Brze pronalazenje gresaka
+	
+---
+

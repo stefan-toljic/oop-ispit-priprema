@@ -5,13 +5,6 @@ Zapamti tri provjere:
 
 ---
 
-| Unapređenje | Prednost |
-|---|---|
-| `e.getSource() == dugme` | Manje grešaka |
-| Zasebne metode za računanje | Lakše testiranje |
-| Zasebna metoda za validaciju | Pregledniji kod |
-| Precizne poruke izuzetaka | Brže pronalaženje grešaka |
-
 Treba da ispravim sledece 4 stvari:
 	1. [e.getSource() == dugme]		: Manje gresaka
 	2. Zasebne metode za racunanje	: Lakse testiranje

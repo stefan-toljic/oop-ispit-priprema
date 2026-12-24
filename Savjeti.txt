@@ -13,3 +13,11 @@ Treba da ispravim sledece 4 stvari:
 	
 ---
 
+{ Mentalna mapa }
+		[ Cjelina ]		[ Pitanje ]
+	1.	Konstruktor	|	Jesam li pravilno kreirao objekat?
+	2.	Setteri		|	Mogu li pravilno promijeniti stanje?
+	3.	Metode		|	Dobijam li očekivane rezultate?
+	4.	Izuzeci		|	Odbija li objekat neispravne podatke?
+
+---

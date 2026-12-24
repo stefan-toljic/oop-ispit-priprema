@@ -1,5 +1,3 @@
-</> Markdown
-
 # Validacija unosa
 
 ```mermaid

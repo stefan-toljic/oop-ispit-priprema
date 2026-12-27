@@ -73,7 +73,7 @@
 
 **Period:** 23–26.12.2026. (do jutra 26.12.)  
 
-### Napredak
+### Ukupan napredak
 
 ```text
 26.12. ujutro   ██████████░░░░░░░░░░  ≈48%

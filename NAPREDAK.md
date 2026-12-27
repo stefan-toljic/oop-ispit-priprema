@@ -108,3 +108,47 @@ Najveći napredak ostvario sam u pisanju modela i kratkih test svita. Za model s
 | **Ukupno** | **≈42%** | **≈48%** | **+5,5 p. b.** |
 
 *Pokrivenost je okvirna procjena. Ukupna vrijednost je prosjek deset oblasti. Promjene su izražene u procentnim bodovima i računaju se prije zaokruživanja.*
+
+## 27.12.2026.
+
+**Stanje nakon zavrsenog zadatka `Seminar1`**  
+**Ispit 20.01.2027. | 80 minuta | Potrebno 62,5/70 | Cilj pripreme 70/70**
+
+### Ukupan napredak
+
+```text
+27.12.          ███████████░░░░░░░░░  oko 54%
+```
+
+Najveca promjena je sto sada mogu samostalno povezati model, test klasu i funkcionalan Swing GUI. Pokrivenost je okvirna procjena, izracunata kao prosjek istih deset oblasti iz prethodnih izvjestaja.
+
+### Pokrivenost gradiva
+
+| Oblast | 22.12. | 26.12. ujutro | Sada | Sta sam uvjezbao |
+|---|---:|---:|---:|---|
+| Osnove Jave | 100% | 100% | 100% | Tipovi, operatori, konverzije i rad s unosom. |
+| Kontrola toka | 95% | 95% | 95% | Uslovi, petlje, `switch`, `break` i ponovni unos. |
+| Klase i objekti | 40% | 75% | **85%** | Enkapsulacija, konstruktori, getteri i setteri, validacija i metode modela. |
+| Nizovi | 0% | 0% | **10%** | Niz rijeci dobijen sa `split()` i niz Swing polja za resetovanje. Pretraga niza objekata predstoji. |
+| Stringovi i liste | 15% | 25% | **45%** | Uklanjanje razmaka, zamjena znakova, razdvajanje po zarezu, pretraga cijelog pojma i dva formata ispisa. |
+| Nasljedjivanje | 15% | 15% | 15% | Koristio sam `extends JFrame`. Hijerarhiju vlastitih modela tek treba uvjezbati. |
+| Apstrakcija i interfejsi | 15% | 15% | 15% | Koristio sam `ActionListener` i `Runnable`. Apstraktne metode u modelu tek predstoje. |
+| Izuzeci, validacija i osnovno testiranje | 75% | 85% | **90%** | Parsiranje, validacija u modelu, `try/catch`, ocekivani izuzeci i kratke `PASS/FAIL` provjere. |
+| Rad sa fajlovima | 0% | 0% | 0% | Citanje i pisanje podataka iz Java aplikacije tek predstoje. |
+| GUI | 65% | 65% | **85%** | Paneli, rasporedi, `ButtonGroup`, listeneri, dijalozi, resetovanje i zatvaranje forme. Model i prikaz su povezani. |
+| **Ukupno** | **oko 42%** | **oko 48%** | **oko 54%** | |
+
+### Rezultati vjezbi
+
+| Vjezba | Rezultat |
+|---|---|
+| Swing osnove | Kalkulator, konvertor temperature, kalkulator popusta, evidencija studenata i kalkulator potrosnje goriva. |
+| `Student` i `Proizvod` | Uvjezbao sam AAA, ispravne i neispravne unose, granicne vrijednosti i kratku test svitu. |
+| `Vozilo`, `Ulaznica` i `Rezervacija` | Modeli sa pet atributa, formatiranje teksta i testiranje metoda. `Vozilo` i `Rezervacija` imaju po **18/18 PASS**. |
+| `Radionica3` | Sest atributa, pretraga i dva formata. Prva verzija za **19:33**, nakon dopuna **18/18 PASS**. |
+| `Seminar` | Sedam atributa sa pretragom i formatiranjem. Prva verzija za **21:26**, nakon dopune **20/20 PASS**. |
+| **`Seminar1` + `Seminar1Test` + `Seminar1View`** | **35:13 do prve verzije bez gledanja i pomoci**. Nakon ispravki **20/20 PASS** i potvrdena rucna provjera oba stila, gresaka pri unosu, ponistavanja i izlaza. Ukupno vrijeme je procijenjeno na **40-45 min**. |
+
+### Koliko sam blizu ispitnom zadatku
+
+Procjena je **oko dvije trecine zahtjeva prikazanih na fotografijama ispita**. Sljedeci koraci su apstraktna osnovna klasa i izvedena klasa, pretraga kroz niz objekata, zajednicki `static` koeficijent, obracun po autoru i `toString()`. Nakon toga slijede rad sa fajlovima i kompletna simulacija od **80 minuta**. Bodove mogu procijeniti nakon simulacije.

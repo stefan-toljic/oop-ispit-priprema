@@ -61,7 +61,7 @@ public class SeminarTest {
 		cekajIzuzetak("Rijeci", () -> new Seminar(NAZIV, PREDAVACI, "", GRAD, ORGANIZATOR, GODINA, TRAJANJE));
 		cekajIzuzetak("Grad", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, "", ORGANIZATOR, GODINA, TRAJANJE));
 		cekajIzuzetak("Organizator", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, "", GODINA, TRAJANJE));
-		cekajIzuzetak("Godina", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, 0, TRAJANJE));
+		cekajIzuzetak("Godina", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, 1999, TRAJANJE));
 		cekajIzuzetak("Trajanje", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, GODINA, 0));
 	}
 }

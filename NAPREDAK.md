@@ -149,6 +149,61 @@ Najveca promjena je sto sada mogu samostalno povezati model, test klasu i funkci
 | `Seminar` | Sedam atributa sa pretragom i formatiranjem. Prva verzija za **21:26**, nakon dopune **20/20 PASS**. |
 | **`Seminar1` + `Seminar1Test` + `Seminar1View`** | **35:13 do prve verzije bez gledanja i pomoci**. Nakon ispravki **20/20 PASS** i potvrdena rucna provjera oba stila, gresaka pri unosu, ponistavanja i izlaza. Ukupno vrijeme je procijenjeno na **40-45 min**. |
 
-### Koliko sam blizu ispitnom zadatku
+## 28.12.2026.
+
+1. **Povezao sam model, test i Swing formu za 36:58.** Provjerio sam sva tri dugmeta i dobio 20/20 PASS. Vrijeme se odnosi na verziju prije uvodjenja nasljedjivanja.
+2. **Podijelio sam sedam atributa na 4 + 3.** Konstruktor klase `Seminar` poziva `super(...)`. Test i GUI prilagodio sam novom redosljedu argumenata.
+3. **Uveo sam apstrakciju i polimorfizam.** Uvjezbao sam `abstract`, `@Override`, upcasting i downcasting. Razlikujem tip reference od stvarnog tipa objekta.
+4. **Popunio sam niz od tri dogadjaja.** Pretraga za `Java` pronasla je prvi i treci seminar i preskocila `JavaScript`. Pri pisanju metode `pretrazi()` uocio sam zasto niz treba alocirati prije resetovanja brojaca. Slijedi provjera povratnog niza.
+5. **Dodao sam zajednicki koeficijent, `toString()` i obracun po predavacu.** Testirao sam prvog, posljednjeg i srednje predavace, nepoznato ime, razmake, velicinu slova i prazan unos.
+
+### Ukupan napredak
 
 Procjena je **oko dvije trecine zahtjeva prikazanih na fotografijama ispita**. Sljedeci koraci su apstraktna osnovna klasa i izvedena klasa, pretraga kroz niz objekata, zajednicki `static` koeficijent, obracun po autoru i `toString()`. Nakon toga slijede rad sa fajlovima i kompletna simulacija od **80 minuta**. Bodove mogu procijeniti nakon simulacije.
+
+27.12.          ███████████░░░░░░░░░  54%
+28.12.          █████████████░░░░░░░  66%
+```
+
+**+12 procentnih poena od 27.12. | +24 od 22.12.**
+
+Najveci pomak napravio sam kada sam podijelio model na apstraktnu klasu `Dogadjaj` i izvedenu klasu `Seminar`. Sada mogu da obradjujem seminare kroz niz referenci baznog tipa i pozivam metode koje implementira izvedena klasa.
+
+### Pokrivenost gradiva
+
+| Oblast | 27.12. | 28.12. | Pomak u procentnim poenima |
+|---|---:|---:|---:|
+| Osnove Jave | 100% | 100% | 0 |
+| Kontrola toka | 95% | 95% | 0 |
+| Klase i objekti | 85% | 90% | +5 |
+| Nizovi | 10% | 40% | +30 |
+| Stringovi i liste | 45% | 50% | +5 |
+| Nasljedjivanje | 15% | 60% | +45 |
+| Apstrakcija i interfejsi | 15% | 50% | +35 |
+| Izuzeci, validacija i osnovno testiranje | 90% | 90% | 0 |
+| Rad sa fajlovima | 0% | 0% | 0 |
+| GUI | 85% | 85% | 0 |
+| **Ukupno** | **54%** | **66%** | **+12** |
+
+Procenti su okvirne procjene uvjezbanosti. Svaka od deset oblasti ima jednaku tezinu. Za procjenu ispitnih bodova potrebna je kompletna simulacija pod vremenskim ogranicenjem.
+
+### Rezultati testiranja
+
+| Cjelina | 27.12. | 28.12. |
+|---|---:|---:|
+| Konstruktor | 7/7 | 7/7 |
+| Pretraga rijeci i formatiranje | 6/6 | 6/6 |
+| Izuzeci konstruktora | 7/7 | 7/7 |
+| Zajednicki koeficijent | - | 5/5 |
+| `toString()` | - | 1/1 |
+| Obracun po predavacu | - | 7/7 |
+| **Ukupno** | **20/20** | **33/33** |
+
+**Pouka za ispit.** Jednom je svih 20 provjera proslo jer je test instancirao staru klasu. Prije pokretanja provjeravam naziv klase u svakom `new`, redosljed argumenata i podudaranje oznaka u `String.format()` sa argumentima.
+
+### Sljedeci koraci
+
+- [ ] Testirati `pretrazi()` sa dva pogotka, bez pogodaka, sa praznim nizom, sa `null` elementom i sa nevalidnim argumentima. Provjeriti duzinu i redosljed rezultata.
+- [ ] Uraditi iz praznog projekta varijantu sa osam instancnih atributa, nasljedjivanjem, testovima i GUI-em. Mjeriti vrijeme do posljednje provjere.
+- [ ] Uvjezbati `ArrayList` i citanje i pisanje fajlova.
+- [ ] Uraditi kompletnu simulaciju od 80 minuta i evidentirati vrijeme po cjelinama.

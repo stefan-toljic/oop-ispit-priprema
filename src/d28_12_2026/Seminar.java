@@ -1,54 +1,18 @@
 package d28_12_2026;
 
-public class Seminar {
+public class Seminar extends Dogadjaj {
 
-	private String naziv;
-	private String predavaci;
-	private String kljucneRijeci;
 	private String grad;
 	private String organizator;
-	private int godina;
 	private int trajanjeSati;
+	private static double tezinskiKoeficijent = 1.0;
 
-	public Seminar(String naziv, String predavaci, String kljucneRijeci, String grad, String organizator, int godina,
+	public Seminar(String naziv, String predavaci, String kljucneRijeci, int godina, String grad, String organizator,
 			int trajanjeSati) {
-		this.setNaziv(naziv);
-		this.setPredavaci(predavaci);
-		this.setKljucneRijeci(kljucneRijeci);
+		super(naziv, predavaci, kljucneRijeci, godina);
 		this.setGrad(grad);
 		this.setOrganizator(organizator);
-		this.setGodina(godina);
 		this.setTrajanjeSati(trajanjeSati);
-	}
-
-	public String getNaziv() {
-		return naziv;
-	}
-
-	public void setNaziv(String naziv) {
-		if (naziv == null || naziv.isBlank())
-			throw new IllegalArgumentException("Naziv: unos nije validan");
-		this.naziv = naziv.trim();
-	}
-
-	public String getPredavaci() {
-		return predavaci;
-	}
-
-	public void setPredavaci(String predavaci) {
-		if (predavaci == null || predavaci.isBlank())
-			throw new IllegalArgumentException("Predavaci: unos nije validan");
-		this.predavaci = predavaci.trim();
-	}
-
-	public String getKljucneRijeci() {
-		return kljucneRijeci;
-	}
-
-	public void setKljucneRijeci(String kljucneRijeci) {
-		if (kljucneRijeci == null || kljucneRijeci.isBlank())
-			throw new IllegalArgumentException("Kljucne rijeci: unos nije validan");
-		this.kljucneRijeci = kljucneRijeci.trim();
 	}
 
 	public String getGrad() {
@@ -71,46 +35,60 @@ public class Seminar {
 		this.organizator = organizator.trim();
 	}
 
-	public int getGodina() {
-		return godina;
-	}
-
-	public void setGodina(int godina) {
-		if (godina < 2000 || godina > 2100)
-			throw new IllegalArgumentException("Godina: unos nije validan");
-		this.godina = godina;
-	}
-
 	public int getTrajanjeSati() {
 		return trajanjeSati;
 	}
 
 	public void setTrajanjeSati(int trajanjeSati) {
 		if (trajanjeSati < 1 || trajanjeSati > 40)
-			throw new IllegalArgumentException("Trajanje sati: unos nije validan");
+			throw new IllegalArgumentException("TrajanjeSati: unos nije validan");
 		this.trajanjeSati = trajanjeSati;
 	}
 
-	public boolean imaKljucnuRijec(String rijec) {
-		if (rijec == null || rijec.isBlank())
-			throw new IllegalArgumentException("Rijec: unos nije validan");
-		String[] rijeci = kljucneRijeci.split(",");
-		for (String r : rijeci)
-			if (r.trim().equalsIgnoreCase(rijec.trim()))
-				return true;
-		return false;
-	}
-
+	@Override
 	public String formatiraj(int stil) {
 		switch (stil) {
 		case 1:
-			return String.format("%s. %s. %s, %s, %d. Trajanje: %d h.", predavaci, naziv, organizator, grad, godina,
-					trajanjeSati);
+			return String.format("%s. %s. %s, %s, %d. Trajanje: %d h.", getPredavaci(), getNaziv(), organizator, grad,
+					getGodina(), trajanjeSati);
 		case 2:
-			return String.format("%s (%d), \"%s\", %s - %s (%d h).", predavaci, godina, naziv, organizator, grad,
-					trajanjeSati);
+			return String.format("%s (%d), \"%s\", %s - %s (%d h).", getPredavaci(), getGodina(), getNaziv(),
+					organizator, grad, trajanjeSati);
 		default:
 			throw new IllegalArgumentException("Stil: unos nije validan");
 		}
+	}
+
+	public static double getTezinskiKoeficijent() {
+		return tezinskiKoeficijent;
+	}
+
+	public static void setTezinskiKoeficijent(double tezinskiKoeficijent) {
+		if (!Double.isFinite(tezinskiKoeficijent) || tezinskiKoeficijent <= 0)
+			throw new IllegalArgumentException("TezinskiKoeficijent: unos nije validan");
+		Seminar.tezinskiKoeficijent = tezinskiKoeficijent;
+	}
+
+	@Override
+	public String toString() {
+		return String.format(
+				"Seminar[naziv=%s, predavaci=%s, kljucneRijeci=%s, godina=%d, grad=%s, organizator=%s, trajanjeSati=%d]",
+				getNaziv(), getPredavaci(), getKljucneRijeci(), getGodina(), grad, organizator, trajanjeSati);
+	}
+
+	@Override
+	public double obracunajKoeficijentPredavaca(String predavac) {
+		if (predavac == null || predavac.isBlank())
+			throw new IllegalArgumentException("Predavac: unos nije validan");
+		String[] predavaci = getPredavaci().split(",");
+		predavac = predavac.trim();
+		for (int i = 0; i < predavaci.length; i++) {
+			if (predavaci[i].trim().equalsIgnoreCase(predavac)) {
+				if (i == 0 || i == predavaci.length - 1)
+					return tezinskiKoeficijent;
+				return tezinskiKoeficijent / predavaci.length;
+			}
+		}
+		return 0;
 	}
 }

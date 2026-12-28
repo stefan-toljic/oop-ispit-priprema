@@ -16,6 +16,10 @@ public class SeminarTest {
 		testMetoda();
 		System.out.println("---");
 		testIzuzetaka();
+		System.out.println("---");
+		testKoeficijenta();
+		System.out.println("---");
+		testKoeficijenata();
 	}
 
 	private static void provjeri(String naziv, boolean uslov) {
@@ -41,7 +45,7 @@ public class SeminarTest {
 	}
 
 	private static void testKonstruktora() {
-		Seminar s = new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, GODINA, TRAJANJE);
+		Seminar s = new Seminar(NAZIV, PREDAVACI, RIJECI, GODINA, GRAD, ORGANIZATOR, TRAJANJE);
 		provjeri("Naziv", s.getNaziv().equals(NAZIV.trim()));
 		provjeri("Predavaci", s.getPredavaci().equals(PREDAVACI.trim()));
 		provjeri("Rijeci", s.getKljucneRijeci().equals(RIJECI.trim()));
@@ -52,7 +56,7 @@ public class SeminarTest {
 	}
 
 	private static void testMetoda() {
-		Seminar s = new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, GODINA, TRAJANJE);
+		Seminar s = new Seminar(NAZIV, PREDAVACI, RIJECI, GODINA, GRAD, ORGANIZATOR, TRAJANJE);
 		provjeri("RijecIma", s.imaKljucnuRijec(" swing "));
 		provjeri("RijecDio", !s.imaKljucnuRijec(" swi "));
 		cekajIzuzetak("RijecPrazna", () -> s.imaKljucnuRijec(""));
@@ -63,15 +67,42 @@ public class SeminarTest {
 				"Lejla Hadzic, Marko Vukovic (2027), \"Obrada podataka u Javi\", Centar za obuku - Niksic (6 h).",
 				s.formatiraj(2));
 		cekajIzuzetak("Stil0", () -> s.formatiraj(0));
+		provjeriTekst("ToString",
+				"Seminar[naziv=Obrada podataka u Javi, predavaci=Lejla Hadzic, Marko Vukovic, kljucneRijeci=Java, Swing, godina=2027, grad=Niksic, organizator=Centar za obuku, trajanjeSati=6]",
+				s.toString());
 	}
 
 	private static void testIzuzetaka() {
-		cekajIzuzetak("Naziv", () -> new Seminar("", PREDAVACI, RIJECI, GRAD, ORGANIZATOR, GODINA, TRAJANJE));
-		cekajIzuzetak("Predavaci", () -> new Seminar(NAZIV, "", RIJECI, GRAD, ORGANIZATOR, GODINA, TRAJANJE));
-		cekajIzuzetak("Rijeci", () -> new Seminar(NAZIV, PREDAVACI, "", GRAD, ORGANIZATOR, GODINA, TRAJANJE));
-		cekajIzuzetak("Grad", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, "", ORGANIZATOR, GODINA, TRAJANJE));
-		cekajIzuzetak("Organizator", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, "", GODINA, TRAJANJE));
-		cekajIzuzetak("Godina", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, 1999, TRAJANJE));
-		cekajIzuzetak("Trajanje", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GRAD, ORGANIZATOR, GODINA, 0));
+		cekajIzuzetak("Naziv", () -> new Seminar("", PREDAVACI, RIJECI, GODINA, GRAD, ORGANIZATOR, TRAJANJE));
+		cekajIzuzetak("Predavaci", () -> new Seminar(NAZIV, "", RIJECI, GODINA, GRAD, ORGANIZATOR, TRAJANJE));
+		cekajIzuzetak("Rijeci", () -> new Seminar(NAZIV, PREDAVACI, "", GODINA, GRAD, ORGANIZATOR, TRAJANJE));
+		cekajIzuzetak("Grad", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GODINA, "", ORGANIZATOR, TRAJANJE));
+		cekajIzuzetak("Organizator", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GODINA, GRAD, "", TRAJANJE));
+		cekajIzuzetak("Godina", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, 1999, GRAD, ORGANIZATOR, TRAJANJE));
+		cekajIzuzetak("Trajanje", () -> new Seminar(NAZIV, PREDAVACI, RIJECI, GODINA, GRAD, ORGANIZATOR, 0));
+	}
+
+	private static void testKoeficijenta() {
+		provjeri("Koeficijent[1.0]", Seminar.getTezinskiKoeficijent() == 1.0);
+		Seminar.setTezinskiKoeficijent(3.5);
+		provjeri("Koeficijent[3.5]", Seminar.getTezinskiKoeficijent() == 3.5);
+		cekajIzuzetak("Koeficijent[-1.0]", () -> Seminar.setTezinskiKoeficijent(-1));
+		cekajIzuzetak("Koeficijent[NaN]", () -> Seminar.setTezinskiKoeficijent(Double.NaN));
+		Seminar.setTezinskiKoeficijent(1.0);
+		provjeri("Koeficijent[1.0]", Seminar.getTezinskiKoeficijent() == 1.0);
+	}
+
+	private static void testKoeficijenata() {
+		Seminar s = new Seminar(NAZIV, "Marko Markovic, Ana Anic, Petar Petrovic, Ivan Ivanovic", RIJECI, GODINA, GRAD,
+				ORGANIZATOR, TRAJANJE);
+		Seminar.setTezinskiKoeficijent(2.0);
+		provjeri("Marko", s.obracunajKoeficijentPredavaca("Marko Markovic") == 2.0);
+		provjeri("Ana", s.obracunajKoeficijentPredavaca("Ana Anic") == 0.5);
+		provjeri("Petar", s.obracunajKoeficijentPredavaca("Petar Petrovic") == 0.5);
+		provjeri("Ivan", s.obracunajKoeficijentPredavaca("Ivan Ivanovic") == 2.0);
+		provjeri("Jovan", s.obracunajKoeficijentPredavaca("Jovan Jovanovic") == 0.0);
+		provjeri(" ana ", s.obracunajKoeficijentPredavaca(" ana anic ") == 0.5);
+		cekajIzuzetak("Prazan", () -> s.obracunajKoeficijentPredavaca(""));
+		Seminar.setTezinskiKoeficijent(1.0);
 	}
 }

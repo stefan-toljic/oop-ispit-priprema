@@ -96,8 +96,8 @@ public class SeminarView extends JFrame {
 		try {
 			int g = Integer.parseInt(godina.getText().trim());
 			int t = Integer.parseInt(trajanje.getText().trim());
-			Seminar s = new Seminar(naziv.getText(), predavaci.getText(), rijeci.getText(), grad.getText(),
-					organizator.getText(), g, t);
+			Seminar s = new Seminar(naziv.getText(), predavaci.getText(), rijeci.getText(), g, grad.getText(),
+					organizator.getText(), t);
 			int stil = stil1.isSelected() ? 1 : 2;
 			JOptionPane.showMessageDialog(this, s.formatiraj(stil));
 		} catch (NumberFormatException e) {

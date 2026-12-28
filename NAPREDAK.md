@@ -161,7 +161,7 @@ Najveca promjena je sto sada mogu samostalno povezati model, test klasu i funkci
 
 Procjena je **oko dvije trecine zahtjeva prikazanih na fotografijama ispita**. Sljedeci koraci su apstraktna osnovna klasa i izvedena klasa, pretraga kroz niz objekata, zajednicki `static` koeficijent, obracun po autoru i `toString()`. Nakon toga slijede rad sa fajlovima i kompletna simulacija od **80 minuta**. Bodove mogu procijeniti nakon simulacije.
 
-27.12.          ███████████░░░░░░░░░  54%
+```text
 28.12.          █████████████░░░░░░░  66%
 ```
 

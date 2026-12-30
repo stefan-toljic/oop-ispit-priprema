@@ -207,3 +207,62 @@ Procenti su okvirne procjene uvjezbanosti. Svaka od deset oblasti ima jednaku te
 - [ ] Uraditi iz praznog projekta varijantu sa osam instancnih atributa, nasljedjivanjem, testovima i GUI-em. Mjeriti vrijeme do posljednje provjere.
 - [ ] Uvjezbati `ArrayList` i citanje i pisanje fajlova.
 - [ ] Uraditi kompletnu simulaciju od 80 minuta i evidentirati vrijeme po cjelinama.
+
+## 29.12.2026.
+
+**Ispit 20.01.2027. | 80 minuta | Potrebno 62,5/70 | Cilj pripreme 70/70**
+
+U drugom pokusaju zavrsio sam poznati zadatak sa sedam atributa za **55:15** i dobio **41/41 PASS**. Do tog rezultata stigao sam **10:03 brze** nego u prvom pokusaju. Oba vremena zabiljezio sam prije posljednjih ispravki.
+
+### Ukupan napredak
+
+```text
+29.12.          ██████████████░░░░░░  70%
+```
+
+### Pokrivenost gradiva
+
+| Oblast | 28.12. | 29.12. | Pomak u procentnim poenima |
+|---|---:|---:|---:|
+| Osnove Jave | 100% | 100% | 0 |
+| Kontrola toka | 95% | 95% | 0 |
+| Klase i objekti | 90% | 90% | 0 |
+| Nizovi | 40% | **65%** | +25 |
+| Stringovi i liste | 50% | **65%** | +15 |
+| Nasljedjivanje | 60% | 60% | 0 |
+| Apstrakcija i interfejsi | 50% | 50% | 0 |
+| Izuzeci, validacija i osnovno testiranje | 90% | 90% | 0 |
+| Rad sa fajlovima | 0% | 0% | 0 |
+| GUI | 85% | 85% | 0 |
+| **Ukupno** | **66%** | **70%** | **+4** |
+
+Ukupna procjena je prosjek deset jednako ponderisanih oblasti. Pomak sam pripisao nizovima i listama na osnovu implementacije i testiranja pretrage. Procjenu ispitnih bodova ostavljam za simulaciju sa nepoznatim zadatkom.
+
+### Sta sam uvjezbao
+
+- **Samostalna izrada od nule.** U paketu `d29_12_2026` ponovo sam povezao apstraktnu klasu, izvedenu klasu, testove i Swing formu. Prvi prolazak bio je bez stoperice.
+- **Pretraga niza objekata.** Implementirao sam prebrojavanje i popunjavanje u dva prolaska. U testovima sam preko `==` provjerio da rezultat sadrzi iste objekte u istom redosljedu.
+- **ArrayList.** U mjerenim pokusajima sam jednim prolaskom kroz ulazni niz dodavao pogotke u listu i pomocu `toArray()` vracao niz tacne duzine.
+- **Preopterecenje metoda.** U Eclipse-u sam provjerio da promjena samo povratnog tipa nije dovoljna za overloading.
+
+### Testna svita
+
+| Cjelina | Uspjesne provjere u drugom pokusaju |
+|---|---:|
+| Konstruktor | 7/7 |
+| Izuzeci konstruktora | 7/7 |
+| Kljucne rijeci, formatiranje i `toString()` | 7/7 |
+| Staticki koeficijent | 5/5 |
+| Obracun po predavacu | 7/7 |
+| Pretraga niza | 8/8 |
+| **Ukupno** | **41/41** |
+
+Osam novih provjera pokriva broj pogodaka, identitet i redosljed dva rezultata, izostanak pogodaka, prazan niz i tri nevalidna argumenta. Ulaz sadrzi i `null` element. Pretraga za `" java "` mora pronaci `Java` i preskociti `JavaScript`.
+
+### Sljedeci cilj
+
+- [ ] Rijesiti nepoznat zadatak sa osam instancnih atributa (4 + 4) i jednim statickim atributom.
+- [ ] Ciljati 70 minuta, uz ogranicenje od 80 minuta. Ukljuciti citanje, provjeru GUI-a i sve ispravke.
+- [ ] Zabiljeziti prolazno vrijeme nakon svake klase i zavrsno vrijeme nakon posljednje provjere.
+- [ ] Uvjezbati citanje i pisanje fajlova.
+

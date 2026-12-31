@@ -266,3 +266,59 @@ Osam novih provjera pokriva broj pogodaka, identitet i redosljed dva rezultata, 
 - [ ] Zabiljeziti prolazno vrijeme nakon svake klase i zavrsno vrijeme nakon posljednje provjere.
 - [ ] Uvjezbati citanje i pisanje fajlova.
 
+## 30.12.2026.
+
+**Ispit 20.01.2027. | 80 minuta | Potrebno 62,5/70 | Cilj pripreme 70/70**
+
+Prvi put sam radio sa stampane postavke bez detaljne liste koraka. Izlozbu sam zavrsio za **68:16,89**. Na prvom pokusaju ostalo mi je **11:43,11** za pregled. Sva tri danasnja mjerenja sa osam atributa zavrsio sam za manje od 70 minuta.
+
+### Ukupan napredak
+
+```text
+30.12.          ██████████████░░░░░░  72%
+```
+
+Procijenjena pokrivenost porasla je za **2 procentna poena** od [29.12.](OOP-Napredak-29-12-2026.md) i za **30 procentnih poena** od 22.12. Koristim prosjek deset jednako ponderisanih oblasti. Procjene su okvirne i ne predvidjaju broj bodova na ispitu.
+
+### Pokrivenost gradiva
+
+| Oblast | 29.12. | 30.12. | Pomak u procentnim poenima |
+|---|---:|---:|---:|
+| Osnove Jave | 100% | 100% | 0 |
+| Kontrola toka | 95% | 95% | 0 |
+| Klase i objekti | 90% | 90% | 0 |
+| Nizovi | 65% | 65% | 0 |
+| Stringovi i liste | 65% | **75%** | +10 |
+| Nasljedjivanje | 60% | 60% | 0 |
+| Apstrakcija i interfejsi | 50% | 50% | 0 |
+| Izuzeci, validacija i osnovno testiranje | 90% | **95%** | +5 |
+| Rad sa fajlovima | 0% | 0% | 0 |
+| GUI | 85% | **90%** | +5 |
+| **Ukupno** | **70%** | **72%** | **+2** |
+
+### Rezultati prije naknadnih ispravki
+
+| Zadatak | Vrijeme | Rezerva do 80 min | Proslo / napisano |
+|---|---:|---:|---:|
+| [Projekcija](Java-Simulacija-3-Projekcija.pdf) | 62:22,86 | 17:37,14 | 43/43 |
+| [Izlozba, prvi pokusaj](REVIEW-Izlozba-30-12-2026.pdf) | 68:16,89 | 11:43,11 | 41/41 |
+| [Izlozba, ponavljanje](REVIEW-Izlozba-Pokusaj-2-30-12-2026.pdf) | 65:15,57 | 14:44,43 | 42/42 |
+
+Za procjenu samostalnog rada na [stampanoj postavci](Java-Simulacija-4-Izlozba.pdf) racunam samo prvi pokusaj. Nezvanicna procjena je **36-39/40** za prikazana tri zadatka. Ponavljanje je bilo **3:01,32 brze** na vec poznatom zadatku.
+
+### Sta sam uvjezbao
+
+- **Stringovi i regex.** Pratio sam kako `split(",", -1)` cuva praznog autora na kraju, kako `trim()` uklanja okolne razmake i kako `split("\\s+")` grupise razmake. Za provjeru rijeci koristio sam `[a-zA-Z]+`. Taj obrazac prihvata samo engleska slova.
+- **Validacija.** Provjerio sam svakog autora prije dodjele atributu. Razdvojio sam provjeru broja rijeci od provjere karaktera.
+- **Swing.** Prema slici sam podesio sirinu dugmadi, naslov dijaloga i vracanje na Stil 2. Na ponavljanju je GUI pregledan kroz kod.
+- **Primjena poznatih pravila.** Prilagodio sam obracun koeficijenta razlicitim pravilima za glumce i autore. U oba zadatka sam povezao apstraktnu klasu, izvedenu klasu, testove i GUI.
+
+### Sta jos treba popraviti
+
+1. Prije kucanja podvuci tacne nazive iz postavke. Provjeriti da li granice za godinu imaju smisla za zadatak.
+2. Za svaki negativan test unijeti samo jednu gresku. Koristiti `"Ana Anic, Marko"` i `"Ana Anic, Marko Markovic123"` bez zavrsnog zareza. Inace i prazan autor moze izazvati ocekivani izuzetak.
+3. Na kraju testa vratiti staticki koeficijent na 1.0 i provjeriti ga. Na ponavljanju sam napisao 42 od 43 planirane provjere.
+4. Na novoj postavci ostaviti 10 minuta za pregled. U vrijeme ukljuciti posljednje pokretanje testova i rucnu provjeru forme.
+
+**Sljedeci korak:** nova stampana postavka bez pomoci. Cilj je zavrsiti izradu do 70. minuta i predati provjereno rjesenje do 80. minuta. Prva potpuno neobradjena oblast ostaje rad sa fajlovima.
+

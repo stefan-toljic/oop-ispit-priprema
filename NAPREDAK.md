@@ -322,3 +322,68 @@ Za procjenu samostalnog rada na [stampanoj postavci](Java-Simulacija-4-Izlozba.p
 
 **Sljedeci korak:** nova stampana postavka bez pomoci. Cilj je zavrsiti izradu do 70. minuta i predati provjereno rjesenje do 80. minuta. Prva potpuno neobradjena oblast ostaje rad sa fajlovima.
 
+## 31.12.2026.
+
+**Ispit 20.01.2027. | 20 dana do ispita | Simulacije od 80 minuta | Cilj za A 62,5/70**
+
+Zavrsio sam **tri od cetiri planirane simulacije** sa osam atributa, punom test klasom i Swing formom. Sve tri sam zavrsio unutar 80 minuta. Na Zborniku sam u odnosu na Sajam dobio **6:10 vise za pregled**.
+
+### Prvi pokusaji
+
+| Zadatak i REVIEW | Vrijeme | Rezerva | Proslo / napisano | Procjena |
+|---|---:|---:|---:|---:|
+| [Simpozijum](REVIEW-Simpozijum-31-12-2026.pdf) | ~64:00 | ~16:00 | 41/43 | 36-38/40 |
+| [Sajam](REVIEW-Sajam-31-12-2026.pdf) | 78:37 | 01:23 | 44/45 | 35-37/40 |
+| [Zbornik](REVIEW-Zbornik-31-12-2026.pdf) | 72:27 | 07:33 | 45/45 | 35-37/40 |
+| **Prosjek / zbir testova** | **~71:41** | **~08:19** | **130/133** | **35,3-37,3/40** |
+
+Na tri simulacije sam potrosio oko 3 h 35 min, bez uvodne vjezbe i kasnijih ispravki. Samo je na Simpozijumu ostalo planiranih 10 minuta za pregled. Procjene su nezvanicne i odnose se na zadatke od 40 poena. Trajanje integralnog ispita od 70 poena jos nije potvrdjeno.
+
+### Sta je danas uspjelo
+
+- **Samostalna validacija autora.** Svih 18 provjera je proslo, ukljucujuci tabulator, visestruke razmake, prazne autore i ocuvanje prethodne vrijednosti.
+- **Pretraga po dva kriterijuma.** Na Sajmu sam trazio bar jednu od dvije tehnologije. Na Zborniku sam zahtijevao i oblast i godinu. Ukljucio sam tekst sa dobrom oblasti i pogresnom godinom.
+- **Swing.** Na Sajmu i Zborniku programski su provjerena oba stila, poruke o greskama, ponistavanje i izlaz. Oba GUI-a su dobila procjenu 15/15. GUI Simpozijuma pregledan je kroz kod.
+
+### Sta su otkrile naknadne provjere
+
+| Zadatak | Glavni propust prvog pokusaja | Posljednja provjera |
+|---|---|---|
+| Simpozijum | Setter nije provjeravao pojedinacne autore. | 44/44. Ostalo je potvrditi naziv metode obracuna i donju granicu koeficijenta. |
+| Sajam | Drugu polovinu koeficijenta dijelio sam ukupnim brojem inovatora. Test je ponovio istu gresku. | 45/45. Korisno je dodati provjeru eksponata koji koristi obje tehnologije. |
+| Zbornik | Jedini autor, nepoznato ime, jednake strane, naknadna promjena raspona i zavrsni zarez. | 45/45 i sve dodatne granicne provjere prosle. |
+
+Ovi rezultati ne mijenjaju ocjene prvih pokusaja. Na Zborniku je svih 45 testova proslo vec prvi put, ali dodatne provjere su otkrile propuste.
+
+### Pokrivenost gradiva
+
+[Izvjestaj od 30.12.](OOP-Napredak-30-12-2026.md) koristio je 10 oblasti i davao 72%. Poslije pregleda materijala prosirili smo mapu na 12 oblasti. Za poredjenje oba dana koristim tu prosirenu mapu.
+
+| Oblast | 30.12. | 31.12. |
+|---|---:|---:|
+| Osnove Jave | 100% | 100% |
+| Kontrola toka | 95% | 95% |
+| Klase i objekti | 95% | 95% |
+| Nizovi | 65% | **70%** |
+| Stringovi i StringBuilder | 65% | **70%** |
+| ArrayList i kolekcije | 40% | 40% |
+| Nasljedjivanje | 65% | 65% |
+| Apstrakcija i interfejsi | 50% | 50% |
+| Izuzeci i validacija | 90% | 90% |
+| GUI | 70% | **75%** |
+| Rad sa fajlovima | 0% | 0% |
+| Datum i vrijeme | 0% | 0% |
+| **Prosjek** | **61,25%** | **62,50%** |
+
+Okvirni pomak od **1,25 procentnih poena** pripisujem pretrazi nizova po dva kriterijuma, radu sa stringovima i provjerenom ponasanju Swing formi. Za spremnost za ispit vise mi znace vrijeme i propusti prvog pokusaja.
+
+### Plan za 01.01.2027.
+
+[Festival - simulacija 6, PDF za stampu](Java-Simulacija-6-Festival.pdf). Zadrzavam punu test klasu i isti obim zadatka. Fajlove ostavljam za poslije ove cjeline.
+
+Cilj je imati funkcionalno rjesenje do 70. minuta i zavrsiti pregled do 80. minuta.
+
+1. Na papiru izracunati ocekivani rezultat za svaku razlicitu granu obracuna.
+2. Provjeriti granice i slucaj kada lista ima jednog clana, a trazeno ime ne postoji.
+3. U svakom negativnom testu ostaviti samo jedan nevalidan argument.
+4. Uporediti nazive sa postavkom, pregledati konzolu i isprobati oba stila i sva dugmad.
